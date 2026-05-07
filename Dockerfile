@@ -1,23 +1,18 @@
-# syntax=docker/dockerfile:1
-
-FROM node:22-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 
-ENV NODE_ENV=production \
-    PORT=3000 \
-    HOST=0.0.0.0 \
-    CLIENT_URL=http://localhost:3000 \
-    DB_ADAPTER=json \
-    DATA_DIR=/app/data \
-    MONGO_DB_NAME=creamycone \
-    MOCK_PAYMENT=true
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV CLIENT_URL=http://localhost:3000
+ENV CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+ENV DATA_FILE=data/salon_state.json
 
-COPY --chown=node:node package*.json ./
-RUN npm ci --omit=dev --ignore-scripts
+COPY package*.json ./
+RUN npm ci --omit=dev
 
-COPY --chown=node:node . .
-RUN mkdir -p /app/data && chown -R node:node /app
+COPY . .
+RUN npm run build && mkdir -p data && chown -R node:node /app
 
 USER node
 

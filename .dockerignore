@@ -1,8 +1,9 @@
 node_modules
 npm-debug.log*
-.env
 .git
-dist
+.gitignore
+.env
+.env.local
+.env.*.local
 data/*.json
-*.out.log
-*.err.log
+public/*check*.png

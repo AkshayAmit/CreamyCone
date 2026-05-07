@@ -1,22 +1,12 @@
 services:
   - type: web
-    name: creamycone
+    name: beauty-salon-node-app
     env: node
-    plan: free
-    buildCommand: npm ci --omit=dev
-    startCommand: npm start
+    buildCommand: npm run render-build
+    startCommand: node server.js
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
-      - key: HOST
-        value: 0.0.0.0
-      - key: DB_ADAPTER
-        value: json
-      - key: DATA_DIR
-        value: ./data
-      - key: MONGO_DB_NAME
-        value: creamycone
-      - key: MOCK_PAYMENT
-        value: true
-      - key: ADMIN_PIN
-        value: 1234
+      - key: DATA_FILE
+        value: data/salon_state.json
