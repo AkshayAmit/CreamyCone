@@ -1,0 +1,2769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreamyCone | Fresh Ice Cream In Indore</title>
+    <style>
+        :root {
+            --ink: #22202a;
+            --muted: #68616c;
+            --paper: #fffaf2;
+            --white: #ffffff;
+            --coral: #ef5b5b;
+            --berry: #9b315f;
+            --mint: #6fcf97;
+            --teal: #1f7a8c;
+            --lemon: #f7d154;
+            --choco: #53372c;
+            --line: rgba(34, 32, 42, 0.12);
+            --shadow: 0 16px 48px rgba(34, 32, 42, 0.12);
+            --radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .site-header {
+            backdrop-filter: blur(18px);
+            background: rgba(255, 250, 242, 0.88);
+            border-bottom: 1px solid var(--line);
+            left: 0;
+            position: fixed;
+            right: 0;
+            top: 0;
+            transition: box-shadow 0.25s ease, background 0.25s ease;
+            z-index: 100;
+        }
+
+        .site-header.is-scrolled {
+            background: rgba(255, 250, 242, 0.96);
+            box-shadow: 0 12px 34px rgba(34, 32, 42, 0.1);
+        }
+
+        .nav {
+            align-items: center;
+            display: flex;
+            gap: 24px;
+            justify-content: space-between;
+            margin: 0 auto;
+            max-width: 1180px;
+            min-height: 76px;
+            padding: 0 22px;
+        }
+
+        .brand {
+            align-items: center;
+            display: inline-flex;
+            gap: 10px;
+            font-weight: 900;
+            letter-spacing: 0;
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            align-items: center;
+            background: linear-gradient(135deg, var(--coral), var(--lemon));
+            border: 2px solid rgba(34, 32, 42, 0.12);
+            border-radius: 50%;
+            color: var(--ink);
+            display: inline-flex;
+            height: 38px;
+            justify-content: center;
+            position: relative;
+            width: 38px;
+        }
+
+        .brand-mark::before {
+            background: var(--white);
+            border-radius: 50%;
+            content: "";
+            height: 14px;
+            position: absolute;
+            top: 8px;
+            width: 14px;
+        }
+
+        .brand-mark::after {
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 18px solid var(--choco);
+            bottom: 3px;
+            content: "";
+            position: absolute;
+        }
+
+        .nav-links {
+            align-items: center;
+            display: flex;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            border-radius: 999px;
+            color: var(--muted);
+            display: inline-flex;
+            font-size: 0.95rem;
+            font-weight: 750;
+            padding: 9px 13px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: rgba(239, 91, 91, 0.12);
+            color: var(--coral);
+        }
+
+        .nav-actions {
+            align-items: center;
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-order {
+            background: var(--ink);
+            border: 0;
+            border-radius: 999px;
+            color: var(--white);
+            display: inline-flex;
+            font-weight: 850;
+            min-height: 42px;
+            padding: 10px 16px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-order:hover {
+            box-shadow: 0 10px 24px rgba(34, 32, 42, 0.18);
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            align-items: center;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            display: none;
+            height: 42px;
+            justify-content: center;
+            width: 42px;
+        }
+
+        .menu-toggle span,
+        .menu-toggle span::before,
+        .menu-toggle span::after {
+            background: var(--ink);
+            border-radius: 99px;
+            content: "";
+            display: block;
+            height: 2px;
+            transition: transform 0.2s ease;
+            width: 18px;
+        }
+
+        .menu-toggle span::before {
+            transform: translateY(-6px);
+        }
+
+        .menu-toggle span::after {
+            transform: translateY(4px);
+        }
+
+        .menu-toggle[aria-expanded="true"] span {
+            background: transparent;
+        }
+
+        .menu-toggle[aria-expanded="true"] span::before {
+            transform: translateY(1px) rotate(45deg);
+        }
+
+        .menu-toggle[aria-expanded="true"] span::after {
+            transform: translateY(-1px) rotate(-45deg);
+        }
+
+        main {
+            overflow: hidden;
+        }
+
+        section {
+            scroll-margin-top: 92px;
+        }
+
+        .hero {
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(34, 32, 42, 0.72), rgba(34, 32, 42, 0.42), rgba(34, 32, 42, 0.18)),
+                url("https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1800&q=85") center/cover;
+            color: var(--white);
+            display: grid;
+            min-height: 88svh;
+            padding: 124px 22px 70px;
+            position: relative;
+        }
+
+        .hero-inner {
+            display: grid;
+            gap: 34px;
+            grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.6fr);
+            margin: 0 auto;
+            max-width: 1180px;
+            width: 100%;
+        }
+
+        .hero-copy {
+            animation: heroIn 0.9s ease both;
+            max-width: 720px;
+        }
+
+        .eyebrow {
+            align-items: center;
+            display: inline-flex;
+            gap: 8px;
+            font-size: 0.88rem;
+            font-weight: 850;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            background: var(--mint);
+            border-radius: 50%;
+            content: "";
+            height: 10px;
+            width: 10px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.2rem, 8vw, 6.8rem);
+            letter-spacing: 0;
+            line-height: 0.94;
+            max-width: 820px;
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(1.05rem, 2vw, 1.35rem);
+            margin-top: 22px;
+            max-width: 620px;
+        }
+
+        .hero-actions {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            align-items: center;
+            border: 0;
+            border-radius: 999px;
+            display: inline-flex;
+            font-weight: 900;
+            justify-content: center;
+            min-height: 48px;
+            padding: 13px 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.64;
+            transform: none;
+        }
+
+        .btn-primary {
+            background: var(--coral);
+            color: var(--white);
+            box-shadow: 0 14px 30px rgba(239, 91, 91, 0.32);
+        }
+
+        .btn-dark {
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            color: var(--white);
+        }
+
+        .btn-light {
+            background: var(--white);
+            border: 1px solid var(--line);
+            color: var(--ink);
+        }
+
+        .hero-panel {
+            align-self: end;
+            animation: floatIn 1s 0.2s ease both;
+            background: rgba(255, 250, 242, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            color: var(--ink);
+            overflow: hidden;
+        }
+
+        .live-row {
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            padding: 16px;
+        }
+
+        .status-pill {
+            align-items: center;
+            background: rgba(111, 207, 151, 0.18);
+            border-radius: 999px;
+            color: #1f6b43;
+            display: inline-flex;
+            font-size: 0.85rem;
+            font-weight: 900;
+            gap: 8px;
+            padding: 7px 10px;
+        }
+
+        .status-pill::before {
+            animation: pulse 1.4s ease infinite;
+            background: currentColor;
+            border-radius: 50%;
+            content: "";
+            height: 8px;
+            width: 8px;
+        }
+
+        .status-pill.closed {
+            background: rgba(239, 91, 91, 0.14);
+            color: #a83232;
+        }
+
+        .hero-panel-body {
+            padding: 18px;
+        }
+
+        .hero-panel h2 {
+            font-size: 1.15rem;
+            line-height: 1.25;
+            margin-bottom: 10px;
+        }
+
+        .hero-panel p {
+            color: var(--muted);
+            font-size: 0.94rem;
+            margin: 0 0 15px;
+        }
+
+        .mini-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .mini-item {
+            align-items: center;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            display: grid;
+            gap: 3px;
+            grid-template-columns: 46px 1fr auto;
+            padding: 8px;
+        }
+
+        .mini-item img {
+            aspect-ratio: 1;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        .mini-item strong {
+            font-size: 0.92rem;
+        }
+
+        .mini-item span {
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        .mini-price {
+            color: var(--berry);
+            font-weight: 900;
+        }
+
+        .ticker {
+            background: var(--ink);
+            color: var(--white);
+            overflow: hidden;
+            padding: 12px 0;
+            white-space: nowrap;
+        }
+
+        .ticker-track {
+            animation: ticker 28s linear infinite;
+            display: inline-flex;
+            gap: 36px;
+            padding-left: 100%;
+        }
+
+        .ticker span {
+            color: rgba(255, 255, 255, 0.86);
+            font-weight: 800;
+        }
+
+        .section-wrap {
+            margin: 0 auto;
+            max-width: 1180px;
+            padding: 74px 22px;
+        }
+
+        .section-head {
+            align-items: end;
+            display: flex;
+            gap: 24px;
+            justify-content: space-between;
+            margin-bottom: 34px;
+        }
+
+        .section-kicker {
+            color: var(--coral);
+            font-size: 0.82rem;
+            font-weight: 950;
+            text-transform: uppercase;
+        }
+
+        .section-head h2 {
+            font-size: clamp(2rem, 5vw, 3.45rem);
+            letter-spacing: 0;
+            line-height: 1;
+            margin-top: 8px;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            max-width: 440px;
+        }
+
+        .stats {
+            background: var(--white);
+            border-bottom: 1px solid var(--line);
+            border-top: 1px solid var(--line);
+        }
+
+        .stats-grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(4, 1fr);
+            margin: 0 auto;
+            max-width: 1180px;
+            padding: 26px 22px;
+        }
+
+        .stat {
+            border-right: 1px solid var(--line);
+            min-height: 88px;
+            padding: 10px 18px 10px 0;
+        }
+
+        .stat:last-child {
+            border-right: 0;
+        }
+
+        .stat strong {
+            color: var(--teal);
+            display: block;
+            font-size: clamp(1.9rem, 4vw, 3rem);
+            line-height: 1;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-weight: 750;
+        }
+
+        .offers {
+            background: linear-gradient(135deg, rgba(31, 122, 140, 0.12), rgba(247, 209, 84, 0.2));
+        }
+
+        .offer-grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: 1.2fr 0.8fr 0.8fr;
+        }
+
+        .offer {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            display: grid;
+            gap: 16px;
+            min-height: 240px;
+            overflow: hidden;
+            padding: 22px;
+            position: relative;
+        }
+
+        .offer.featured {
+            background:
+                linear-gradient(90deg, rgba(34, 32, 42, 0.82), rgba(34, 32, 42, 0.28)),
+                url("https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=1100&q=85") center/cover;
+            color: var(--white);
+            grid-row: span 2;
+            min-height: 498px;
+        }
+
+        .offer h3 {
+            font-size: 1.55rem;
+            line-height: 1.1;
+        }
+
+        .offer p {
+            color: var(--muted);
+        }
+
+        .offer.featured p {
+            color: rgba(255, 255, 255, 0.86);
+            max-width: 360px;
+        }
+
+        .offer-code {
+            align-self: end;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px dashed rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius);
+            display: inline-flex;
+            font-weight: 950;
+            justify-self: start;
+            padding: 9px 12px;
+        }
+
+        .offer:not(.featured) .offer-code {
+            background: rgba(239, 91, 91, 0.1);
+            border-color: rgba(239, 91, 91, 0.32);
+            color: var(--berry);
+        }
+
+        .menu-section {
+            background: var(--paper);
+        }
+
+        .filter-bar {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--muted);
+            font-weight: 850;
+            padding: 10px 15px;
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--ink);
+            color: var(--white);
+            transform: translateY(-1px);
+        }
+
+        .menu-layout {
+            align-items: start;
+            display: grid;
+            gap: 24px;
+            grid-template-columns: minmax(0, 1fr) 340px;
+        }
+
+        .product-grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .product-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: 0 12px 32px rgba(34, 32, 42, 0.06);
+            display: grid;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .product-card:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+            width: 100%;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .product-body {
+            display: grid;
+            gap: 12px;
+            padding: 16px;
+        }
+
+        .product-top {
+            align-items: start;
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+        }
+
+        .product-top h3 {
+            font-size: 1.15rem;
+            line-height: 1.2;
+        }
+
+        .price {
+            color: var(--berry);
+            font-weight: 950;
+            white-space: nowrap;
+        }
+
+        .product-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            background: rgba(31, 122, 140, 0.1);
+            border-radius: 999px;
+            color: var(--teal);
+            font-size: 0.76rem;
+            font-weight: 900;
+            padding: 5px 8px;
+        }
+
+        .product-actions {
+            display: grid;
+            gap: 8px;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .small-btn {
+            border-radius: 999px;
+            font-size: 0.9rem;
+            min-height: 40px;
+            padding: 9px 12px;
+        }
+
+        .cart-panel {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: sticky;
+            top: 94px;
+        }
+
+        .cart-head {
+            background: var(--ink);
+            color: var(--white);
+            padding: 16px;
+        }
+
+        .cart-head h3 {
+            font-size: 1.15rem;
+        }
+
+        .cart-head p {
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.88rem;
+            margin-top: 2px;
+        }
+
+        .cart-items {
+            display: grid;
+            gap: 10px;
+            max-height: 330px;
+            overflow: auto;
+            padding: 14px;
+        }
+
+        .empty-cart {
+            border: 1px dashed var(--line);
+            border-radius: var(--radius);
+            color: var(--muted);
+            padding: 18px;
+            text-align: center;
+        }
+
+        .cart-item {
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+            display: grid;
+            gap: 10px;
+            grid-template-columns: 1fr auto;
+            padding-bottom: 10px;
+        }
+
+        .cart-item:last-child {
+            border-bottom: 0;
+        }
+
+        .cart-item strong {
+            display: block;
+            font-size: 0.9rem;
+            line-height: 1.25;
+        }
+
+        .cart-item span {
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .qty {
+            align-items: center;
+            display: flex;
+            gap: 6px;
+        }
+
+        .qty button {
+            align-items: center;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            display: inline-flex;
+            height: 28px;
+            justify-content: center;
+            width: 28px;
+        }
+
+        .cart-total {
+            border-top: 1px solid var(--line);
+            display: grid;
+            gap: 8px;
+            padding: 14px;
+        }
+
+        .total-line {
+            align-items: center;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .total-line.grand {
+            font-size: 1.12rem;
+            font-weight: 950;
+        }
+
+        .checkout-form {
+            border-top: 1px solid var(--line);
+            display: grid;
+            gap: 10px;
+            padding: 14px;
+        }
+
+        .checkout-note,
+        .checkout-status {
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .checkout-status {
+            background: rgba(31, 122, 140, 0.08);
+            border: 1px solid rgba(31, 122, 140, 0.16);
+            border-radius: var(--radius);
+            min-height: 42px;
+            padding: 10px;
+        }
+
+        .checkout-status[data-mode="ok"] {
+            background: rgba(111, 207, 151, 0.14);
+            border-color: rgba(111, 207, 151, 0.28);
+            color: #147447;
+        }
+
+        .checkout-status[data-mode="warning"] {
+            background: rgba(247, 209, 84, 0.18);
+            border-color: rgba(247, 209, 84, 0.34);
+            color: #80630a;
+        }
+
+        .checkout-status[data-mode="error"] {
+            background: rgba(239, 91, 91, 0.1);
+            border-color: rgba(239, 91, 91, 0.24);
+            color: #ab2636;
+        }
+
+        .payment-row {
+            align-items: center;
+            color: var(--muted);
+            display: flex;
+            font-size: 0.82rem;
+            gap: 8px;
+        }
+
+        .payment-row strong {
+            color: var(--ink);
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+        }
+
+        .field label {
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            min-height: 42px;
+            padding: 10px 11px;
+            width: 100%;
+        }
+
+        .field textarea {
+            min-height: 84px;
+            resize: vertical;
+        }
+
+        .fulfillment-section {
+            background: var(--white);
+            border-bottom: 1px solid var(--line);
+            border-top: 1px solid var(--line);
+        }
+
+        .fulfillment-grid {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .fulfillment-step {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 16px;
+        }
+
+        .fulfillment-step strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .fulfillment-step span {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .story-section {
+            background: var(--white);
+        }
+
+        .story-grid {
+            align-items: center;
+            display: grid;
+            gap: 38px;
+            grid-template-columns: 0.9fr 1.1fr;
+        }
+
+        .story-media {
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            min-height: 520px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .story-media img {
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            width: 100%;
+        }
+
+        .story-badge {
+            background: var(--white);
+            border-radius: var(--radius);
+            bottom: 18px;
+            box-shadow: var(--shadow);
+            left: 18px;
+            padding: 15px;
+            position: absolute;
+            right: 18px;
+        }
+
+        .story-badge strong {
+            color: var(--teal);
+            display: block;
+            font-size: 1.8rem;
+            line-height: 1;
+        }
+
+        .story-copy h2 {
+            font-size: clamp(2rem, 4.6vw, 3.5rem);
+            line-height: 1;
+        }
+
+        .story-copy p {
+            color: var(--muted);
+            margin-top: 16px;
+        }
+
+        .promise-grid {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(2, 1fr);
+            margin-top: 24px;
+        }
+
+        .promise {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 15px;
+        }
+
+        .promise strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .promise span {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .custom-section {
+            background: linear-gradient(135deg, rgba(155, 49, 95, 0.12), rgba(111, 207, 151, 0.14));
+        }
+
+        .build-grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .build-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            min-height: 220px;
+            padding: 22px;
+            transition: transform 0.25s ease;
+        }
+
+        .build-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .step-number {
+            align-items: center;
+            background: var(--ink);
+            border-radius: 50%;
+            color: var(--white);
+            display: inline-flex;
+            font-weight: 950;
+            height: 40px;
+            justify-content: center;
+            margin-bottom: 18px;
+            width: 40px;
+        }
+
+        .build-card h3 {
+            font-size: 1.28rem;
+            margin-bottom: 9px;
+        }
+
+        .build-card p {
+            color: var(--muted);
+        }
+
+        .gallery-grid {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: 1.2fr 0.8fr 0.8fr;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius);
+            min-height: 230px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item.large {
+            grid-row: span 2;
+            min-height: 474px;
+        }
+
+        .gallery-item img {
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            width: 100%;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item span {
+            background: rgba(34, 32, 42, 0.76);
+            border-radius: 999px;
+            bottom: 14px;
+            color: var(--white);
+            font-size: 0.86rem;
+            font-weight: 850;
+            left: 14px;
+            padding: 7px 10px;
+            position: absolute;
+        }
+
+        .reviews {
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        .reviews .section-kicker {
+            color: var(--lemon);
+        }
+
+        .reviews .section-head p {
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .review-slider {
+            overflow: hidden;
+        }
+
+        .review-track {
+            display: flex;
+            transition: transform 0.45s ease;
+        }
+
+        .review {
+            flex: 0 0 100%;
+            padding-right: 16px;
+        }
+
+        .review-box {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius);
+            display: grid;
+            gap: 18px;
+            padding: 26px;
+        }
+
+        .stars {
+            color: var(--lemon);
+            font-weight: 950;
+        }
+
+        .review blockquote {
+            font-size: clamp(1.25rem, 3vw, 2rem);
+            font-weight: 850;
+            line-height: 1.25;
+        }
+
+        .review cite {
+            color: rgba(255, 255, 255, 0.7);
+            font-style: normal;
+        }
+
+        .slider-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .slider-dots button {
+            background: rgba(255, 255, 255, 0.28);
+            border: 0;
+            border-radius: 999px;
+            height: 9px;
+            transition: width 0.2s ease, background 0.2s ease;
+            width: 9px;
+        }
+
+        .slider-dots button.active {
+            background: var(--lemon);
+            width: 30px;
+        }
+
+        .visit-section {
+            background: var(--white);
+        }
+
+        .visit-grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 0.9fr 1.1fr;
+        }
+
+        .visit-card,
+        .message-card {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 22px;
+        }
+
+        .visit-list {
+            display: grid;
+            gap: 14px;
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .visit-list li {
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 14px;
+        }
+
+        .visit-list li:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .visit-list strong {
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .visit-list span {
+            color: var(--muted);
+        }
+
+        .message-form {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .form-row {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .faq-section {
+            background: var(--paper);
+        }
+
+        .faq-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        details {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 18px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 900;
+        }
+
+        details p {
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        .site-footer {
+            background: #18161d;
+            color: var(--white);
+            padding: 38px 22px;
+        }
+
+        .footer-inner {
+            align-items: center;
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+            margin: 0 auto;
+            max-width: 1180px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.72);
+            font-weight: 750;
+        }
+
+        .modal {
+            background: rgba(24, 22, 29, 0.68);
+            display: none;
+            inset: 0;
+            padding: 22px;
+            place-items: center;
+            position: fixed;
+            z-index: 200;
+        }
+
+        .modal.open {
+            display: grid;
+        }
+
+        .modal-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 0.9fr 1fr;
+            max-width: 760px;
+            overflow: hidden;
+            width: min(100%, 760px);
+        }
+
+        .modal-card img {
+            height: 100%;
+            min-height: 360px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .modal-body {
+            display: grid;
+            gap: 16px;
+            padding: 24px;
+        }
+
+        .modal-close {
+            align-items: center;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            display: inline-flex;
+            height: 38px;
+            justify-content: center;
+            justify-self: end;
+            width: 38px;
+        }
+
+        .toast {
+            background: var(--ink);
+            border-radius: var(--radius);
+            bottom: 18px;
+            box-shadow: var(--shadow);
+            color: var(--white);
+            left: 50%;
+            opacity: 0;
+            padding: 12px 16px;
+            pointer-events: none;
+            position: fixed;
+            transform: translate(-50%, 18px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 220;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes heroIn {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(28px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.55;
+                transform: scale(1.35);
+            }
+        }
+
+        @keyframes ticker {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (max-width: 980px) {
+            .hero-inner,
+            .menu-layout,
+            .story-grid,
+            .fulfillment-grid,
+            .visit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-panel,
+            .cart-panel {
+                position: static;
+            }
+
+            .offer-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .offer.featured,
+            .gallery-item.large {
+                grid-column: 1 / -1;
+                min-height: 360px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat:nth-child(2) {
+                border-right: 0;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .nav {
+                min-height: 68px;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+            }
+
+            .nav-links {
+                background: rgba(255, 250, 242, 0.98);
+                border-bottom: 1px solid var(--line);
+                display: grid;
+                gap: 2px;
+                left: 0;
+                max-height: 0;
+                overflow: hidden;
+                padding: 0 22px;
+                position: absolute;
+                right: 0;
+                top: 68px;
+                transition: max-height 0.25s ease, padding 0.25s ease;
+            }
+
+            .nav-links.open {
+                max-height: 320px;
+                padding: 12px 22px 16px;
+            }
+
+            .nav-links a {
+                width: 100%;
+            }
+
+            .nav-order {
+                display: none;
+            }
+
+            .hero {
+                min-height: 88svh;
+                padding-top: 96px;
+            }
+
+            .hero-inner {
+                gap: 24px;
+            }
+
+            .hero-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .section-head {
+                align-items: start;
+                display: grid;
+            }
+
+            .product-grid,
+            .offer-grid,
+            .build-grid,
+            .fulfillment-grid,
+            .gallery-grid,
+            .promise-grid,
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat {
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .stat:last-child {
+                border-bottom: 0;
+            }
+
+            .story-media,
+            .gallery-item,
+            .gallery-item.large {
+                min-height: 300px;
+            }
+
+            .modal-card {
+                grid-template-columns: 1fr;
+                max-height: 92svh;
+                overflow: auto;
+            }
+
+            .modal-card img {
+                min-height: 240px;
+            }
+
+            .footer-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .brand {
+                font-size: 0.95rem;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .mini-item {
+                grid-template-columns: 42px 1fr;
+            }
+
+            .mini-price {
+                grid-column: 2;
+            }
+
+            .product-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header" id="top">
+        <nav class="nav" aria-label="Main navigation">
+            <a class="brand" href="#home" aria-label="CreamyCone home">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span>CreamyCone</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#story">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#visit">Visit</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a class="nav-order" href="#order">Order Now</a>
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                    <span aria-hidden="true"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <span class="eyebrow">Fresh scoops made daily in Indore</span>
+                    <h1>CreamyCone</h1>
+                    <p>Small-batch ice creams, sundaes, shakes, and waffle cones made with real fruit, rich chocolate, and fresh dairy every morning.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#menu">Explore Menu</a>
+                        <a class="btn btn-ghost" href="#visit">Store Details</a>
+                    </div>
+                </div>
+
+                <aside class="hero-panel" aria-label="Live shop highlights">
+                    <div class="live-row">
+                        <span class="status-pill" id="storeStatus">Checking</span>
+                        <strong id="liveClock">--:--</strong>
+                    </div>
+                    <div class="hero-panel-body">
+                        <h2>Today at CreamyCone</h2>
+                        <p id="etaText">Fresh batches are being prepared.</p>
+                        <div class="mini-list">
+                            <div class="mini-item">
+                                <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=160&q=80" alt="Mango ice cream scoop">
+                                <div>
+                                    <strong>Mango Tango</strong>
+                                    <span>Alphonso mango, cream, pistachio dust</span>
+                                </div>
+                                <span class="mini-price">Rs 149</span>
+                            </div>
+                            <div class="mini-item">
+                                <img src="https://images.unsplash.com/photo-1488900128323-21503983a07e?auto=format&fit=crop&w=160&q=80" alt="Chocolate sundae cup">
+                                <div>
+                                    <strong>Belgian Brownie Sundae</strong>
+                                    <span>Fudge, brownie chunks, roasted almonds</span>
+                                </div>
+                                <span class="mini-price">Rs 229</span>
+                            </div>
+                            <div class="mini-item">
+                                <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=160&q=80" alt="Waffle cone with vanilla ice cream">
+                                <div>
+                                    <strong>Classic Waffle Cone</strong>
+                                    <span>Fresh cone with two scoops</span>
+                                </div>
+                                <span class="mini-price">Rs 179</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <div class="ticker" aria-label="CreamyCone notices">
+            <div class="ticker-track">
+                <span>Free topping on orders above Rs 399</span>
+                <span>Eggless ice cream base available every day</span>
+                <span>Party tubs and birthday cakes on pre-order</span>
+                <span>Open daily from 11:00 AM to 11:30 PM</span>
+                <span>Delivery around Vijay Nagar, Palasia, and New Palasia</span>
+            </div>
+        </div>
+
+        <section class="stats" aria-label="CreamyCone numbers">
+            <div class="stats-grid">
+                <div class="stat reveal">
+                    <strong><span data-count="32">0</span>+</strong>
+                    <span>flavors rotated monthly</span>
+                </div>
+                <div class="stat reveal">
+                    <strong><span data-count="14">0</span></strong>
+                    <span>fresh toppings</span>
+                </div>
+                <div class="stat reveal">
+                    <strong><span data-count="24">0</span>m</strong>
+                    <span>average pickup time</span>
+                </div>
+                <div class="stat reveal">
+                    <strong><span data-count="4.8">0</span>/5</strong>
+                    <span>customer rating</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="offers" id="offers">
+            <div class="section-wrap">
+                <div class="section-head reveal">
+                    <div>
+                        <span class="section-kicker">Fresh deals</span>
+                        <h2>Offers worth melting for</h2>
+                    </div>
+                    <p>Daily specials for quick treats, family tubs, and late-night cravings.</p>
+                </div>
+
+                <div class="offer-grid">
+                    <article class="offer featured reveal">
+                        <div>
+                            <span class="section-kicker">Best value</span>
+                            <h3>Family Sundae Box</h3>
+                            <p>Four scoops, two sauces, crunchy toppings, whipped cream, and fresh fruit packed for sharing.</p>
+                        </div>
+                        <span class="offer-code">Use code FAMILY20</span>
+                    </article>
+
+                    <article class="offer reveal">
+                        <div>
+                            <span class="section-kicker">Students</span>
+                            <h3>Buy 2 cones, get 1 topping free</h3>
+                            <p>Show your student ID at the counter between 2 PM and 6 PM.</p>
+                        </div>
+                        <span class="offer-code">COUNTER ONLY</span>
+                    </article>
+
+                    <article class="offer reveal">
+                        <div>
+                            <span class="section-kicker">Delivery</span>
+                            <h3>Free delivery nearby</h3>
+                            <p>Available around Vijay Nagar and Palasia on orders above Rs 499.</p>
+                        </div>
+                        <span class="offer-code">AUTO APPLIED</span>
+                    </article>
+
+                    <article class="offer reveal">
+                        <div>
+                            <span class="section-kicker">Birthday</span>
+                            <h3>Custom ice cream cakes</h3>
+                            <p>Pre-order 24 hours ahead with your favorite flavor stack.</p>
+                        </div>
+                        <span class="offer-code">PRE-ORDER</span>
+                    </article>
+
+                    <article class="offer reveal">
+                        <div>
+                            <span class="section-kicker">Late night</span>
+                            <h3>Shake combo after 9 PM</h3>
+                            <p>Any thick shake plus mini brownie at a special price.</p>
+                        </div>
+                        <span class="offer-code">NIGHT99</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section" id="menu">
+            <div class="section-wrap">
+                <div class="section-head reveal">
+                    <div>
+                        <span class="section-kicker">Menu</span>
+                        <h2>Pick your scoop</h2>
+                    </div>
+                    <p>Single scoops, sundaes, shakes, cones, and cups made fresh for pickup, delivery, or dine-in.</p>
+                </div>
+
+                <div class="filter-bar reveal" id="filterBar" aria-label="Menu filters"></div>
+
+                <div class="menu-layout">
+                    <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+                    <aside class="cart-panel" id="order" aria-label="Order cart">
+                        <div class="cart-head">
+                            <h3>Your Order</h3>
+                            <p id="cartEta">Add items to see the total.</p>
+                        </div>
+                        <div class="cart-items" id="cartItems"></div>
+                        <div class="cart-total" id="cartTotals"></div>
+                        <form class="checkout-form" id="checkoutForm">
+                            <div class="field">
+                                <label for="customerName">Name</label>
+                                <input id="customerName" name="customerName" type="text" placeholder="Your name" autocomplete="name" required>
+                            </div>
+                            <div class="field">
+                                <label for="customerPhone">Phone</label>
+                                <input id="customerPhone" name="customerPhone" type="tel" placeholder="98765 43210" autocomplete="tel" required>
+                            </div>
+                            <div class="field">
+                                <label for="customerEmail">Email</label>
+                                <input id="customerEmail" name="customerEmail" type="email" placeholder="you@example.com" autocomplete="email">
+                            </div>
+                            <div class="field">
+                                <label for="orderType">Order type</label>
+                                <select id="orderType" name="orderType">
+                                    <option>Delivery</option>
+                                    <option>Pickup</option>
+                                    <option>Dine-in</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="deliveryArea">Area</label>
+                                <select id="deliveryArea" name="deliveryArea">
+                                    <option>Vijay Nagar</option>
+                                    <option>Palasia</option>
+                                    <option>New Palasia</option>
+                                    <option>Other nearby area</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="deliveryAddress">Address</label>
+                                <textarea id="deliveryAddress" name="deliveryAddress" placeholder="Flat, street, landmark, and area"></textarea>
+                            </div>
+                            <div class="field">
+                                <label for="deliveryNotes">Instructions</label>
+                                <textarea id="deliveryNotes" name="deliveryNotes" placeholder="Doorstep notes, cake message, or allergy care."></textarea>
+                            </div>
+                            <p class="payment-row"><strong>Payment:</strong> Local demo checkout saved to the admin dashboard</p>
+                            <button class="btn btn-dark" id="checkoutButton" type="submit">Place Order</button>
+                            <p class="checkout-status" id="paymentStatus" data-mode="warning">Checking secure payment availability.</p>
+                        </form>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="fulfillment-section" id="delivery">
+            <div class="section-wrap">
+                <div class="section-head reveal">
+                    <div>
+                        <span class="section-kicker">Delivery flow</span>
+                        <h2>From payment to doorstep</h2>
+                    </div>
+                    <p>Every paid order is saved for the store team with customer details, items, amount, address, and delivery status.</p>
+                </div>
+                <div class="fulfillment-grid">
+                    <div class="fulfillment-step reveal">
+                        <strong>Payment verified</strong>
+                        <span>The server records and verifies the local demo payment before the order appears in admin.</span>
+                    </div>
+                    <div class="fulfillment-step reveal">
+                        <strong>Cold packing</strong>
+                        <span>Scoops, shakes, and cakes are packed with labels and billing details.</span>
+                    </div>
+                    <div class="fulfillment-step reveal">
+                        <strong>Delivery call</strong>
+                        <span>The team confirms address, landmarks, and timing before dispatch.</span>
+                    </div>
+                    <div class="fulfillment-step reveal">
+                        <strong>Admin tracking</strong>
+                        <span>Orders and inquiries appear in the separate admin dashboard.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section" id="story">
+            <div class="section-wrap story-grid">
+                <div class="story-media reveal">
+                    <img src="https://images.unsplash.com/photo-1514849302-984523450cf4?auto=format&fit=crop&w=900&q=85" alt="Ice cream shop counter with colorful scoops">
+                    <div class="story-badge">
+                        <strong>Since 2021</strong>
+                        <span>Fresh batches churned every morning.</span>
+                    </div>
+                </div>
+                <div class="story-copy reveal">
+                    <span class="section-kicker">Our story</span>
+                    <h2>Built like a neighborhood creamery, served like a treat shop.</h2>
+                    <p>CreamyCone started with one counter in Indore and a simple promise: use honest ingredients, keep flavors playful, and serve every scoop before it loses its silky texture.</p>
+                    <p>We make fruit bases with seasonal produce, slow-cook chocolate sauces in small pots, bake waffle cones through the day, and keep eggless options ready for families.</p>
+
+                    <div class="promise-grid">
+                        <div class="promise">
+                            <strong>Fresh dairy</strong>
+                            <span>Milk and cream sourced locally.</span>
+                        </div>
+                        <div class="promise">
+                            <strong>Real fruit</strong>
+                            <span>No fake fruit taste in seasonal scoops.</span>
+                        </div>
+                        <div class="promise">
+                            <strong>Party orders</strong>
+                            <span>Tubs, cakes, and sundae bars.</span>
+                        </div>
+                        <div class="promise">
+                            <strong>Allergen care</strong>
+                            <span>Nut and dairy notes shown on request.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="custom-section" id="custom">
+            <div class="section-wrap">
+                <div class="section-head reveal">
+                    <div>
+                        <span class="section-kicker">Build your own</span>
+                        <h2>Simple steps, serious joy</h2>
+                    </div>
+                    <p>Choose a base, add texture, and finish with sauce. It is quick at the counter and easy for events.</p>
+                </div>
+
+                <div class="build-grid">
+                    <article class="build-card reveal">
+                        <span class="step-number">1</span>
+                        <h3>Choose your base</h3>
+                        <p>Cup, waffle cone, brownie bowl, thick shake, or a take-home tub.</p>
+                    </article>
+                    <article class="build-card reveal">
+                        <span class="step-number">2</span>
+                        <h3>Add scoops</h3>
+                        <p>Pick classics, fruit flavors, chocolate signatures, or dairy-free sorbets.</p>
+                    </article>
+                    <article class="build-card reveal">
+                        <span class="step-number">3</span>
+                        <h3>Finish it bright</h3>
+                        <p>Top with fudge, caramel, nuts, brownie bites, berries, sprinkles, or wafer crunch.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <div class="section-wrap">
+                <div class="section-head reveal">
+                    <div>
+                        <span class="section-kicker">Gallery</span>
+                        <h2>Inside the scoop counter</h2>
+                    </div>
+                    <p>Fresh cones, cold shakes, and colorful tubs packed for birthdays and everyday cravings.</p>
+                </div>
+
+                <div class="gallery-grid">
+                    <figure class="gallery-item large reveal">
+                        <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?auto=format&fit=crop&w=1000&q=85" alt="Colorful ice cream scoops">
+                        <span>Daily flavor case</span>
+                    </figure>
+                    <figure class="gallery-item reveal">
+                        <img src="https://images.unsplash.com/photo-1557142046-c704a3adf364?auto=format&fit=crop&w=700&q=85" alt="Ice cream sundae with sauce">
+                        <span>Sundaes</span>
+                    </figure>
+                    <figure class="gallery-item reveal">
+                        <img src="https://images.unsplash.com/photo-1516559828984-fb3b99548b21?auto=format&fit=crop&w=700&q=85" alt="Ice cream cone with toppings">
+                        <span>Waffle cones</span>
+                    </figure>
+                    <figure class="gallery-item reveal">
+                        <img src="https://images.unsplash.com/photo-1538489949601-cbabf5b0d9b9?auto=format&fit=crop&w=700&q=85" alt="Milkshake glass with whipped cream">
+                        <span>Thick shakes</span>
+                    </figure>
+                    <figure class="gallery-item reveal">
+                        <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=700&q=85" alt="Ice cream dessert with berries">
+                        <span>Seasonal specials</span>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="reviews" id="reviews">
+            <div class="section-wrap">
+                <div class="section-head reveal">
+                    <div>
+                        <span class="section-kicker">Reviews</span>
+                        <h2>Customers come back cold-spoon happy</h2>
+                    </div>
+                    <p>Notes from regulars who stop by for cones, cakes, shakes, and weekend dessert runs.</p>
+                </div>
+
+                <div class="review-slider reveal" aria-label="Customer reviews">
+                    <div class="review-track" id="reviewTrack">
+                        <article class="review">
+                            <div class="review-box">
+                                <span class="stars">5.0 stars</span>
+                                <blockquote>The mango scoop tastes like summer and the waffle cone stayed crisp till the last bite.</blockquote>
+                                <cite>- Riya S., Vijay Nagar</cite>
+                            </div>
+                        </article>
+                        <article class="review">
+                            <div class="review-box">
+                                <span class="stars">4.9 stars</span>
+                                <blockquote>Ordered the family sundae box for a birthday. Neat packing, good portions, and the brownie pieces were excellent.</blockquote>
+                                <cite>- Aman J., Palasia</cite>
+                            </div>
+                        </article>
+                        <article class="review">
+                            <div class="review-box">
+                                <span class="stars">5.0 stars</span>
+                                <blockquote>Finally an ice cream place that marks nut toppings clearly and has proper eggless cake options.</blockquote>
+                                <cite>- Neha M., New Palasia</cite>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="slider-dots" id="sliderDots" aria-label="Review controls"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="visit-section" id="visit">
+            <div class="section-wrap">
+                <div class="section-head reveal">
+                    <div>
+                        <span class="section-kicker">Visit</span>
+                        <h2>Store details</h2>
+                    </div>
+                    <p>Drop in for scoops, call ahead for cakes, or plan tubs for your next celebration.</p>
+                </div>
+
+                <div class="visit-grid">
+                    <aside class="visit-card reveal">
+                        <h3>CreamyCone Indore</h3>
+                        <ul class="visit-list">
+                            <li>
+                                <strong>Address</strong>
+                                <span>Shop 12, 56 Dukan Street, New Palasia, Indore, MP 452001</span>
+                            </li>
+                            <li>
+                                <strong>Hours</strong>
+                                <span>Every day, 11:00 AM to 11:30 PM</span>
+                            </li>
+                            <li>
+                                <strong>Phone</strong>
+                                <span>+91 98765 43210</span>
+                            </li>
+                            <li>
+                                <strong>Email</strong>
+                                <span>hello@creamycone.example</span>
+                            </li>
+                            <li>
+                                <strong>Services</strong>
+                                <span>Dine-in, pickup, delivery, birthday cakes, event tubs</span>
+                            </li>
+                        </ul>
+                    </aside>
+
+                    <div class="message-card reveal">
+                        <h3>Ask for catering or custom cakes</h3>
+                        <form class="message-form" id="messageForm">
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="name">Name</label>
+                                    <input id="name" name="name" type="text" placeholder="Your name" required>
+                                </div>
+                                <div class="field">
+                                    <label for="phone">Phone</label>
+                                    <input id="phone" name="phone" type="tel" placeholder="98765 43210" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="requestEmail">Email</label>
+                                    <input id="requestEmail" name="requestEmail" type="email" placeholder="you@example.com">
+                                </div>
+                                <div class="field">
+                                    <label for="preferredDate">Date</label>
+                                    <input id="preferredDate" name="preferredDate" type="date">
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="eventType">Need</label>
+                                <select id="eventType" name="eventType">
+                                    <option>Birthday cake</option>
+                                    <option>Office party</option>
+                                    <option>Home delivery</option>
+                                    <option>Custom flavor</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="requestAddress">Delivery address</label>
+                                <textarea id="requestAddress" name="requestAddress" placeholder="Address or delivery area if this is for home delivery."></textarea>
+                            </div>
+                            <div class="field">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" placeholder="Tell us the date, guest count, and flavors you like." required></textarea>
+                            </div>
+                            <button class="btn btn-primary" type="submit">Send Request</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section" id="faq">
+            <div class="section-wrap">
+                <div class="section-head reveal">
+                    <div>
+                        <span class="section-kicker">FAQ</span>
+                        <h2>Quick answers</h2>
+                    </div>
+                    <p>Basic details customers usually check before ordering.</p>
+                </div>
+
+                <div class="faq-list">
+                    <details class="reveal">
+                        <summary>Do you have eggless ice cream and cakes?</summary>
+                        <p>Yes. Our regular ice cream base is eggless, and custom eggless ice cream cakes can be pre-ordered.</p>
+                    </details>
+                    <details class="reveal">
+                        <summary>Can I order party tubs?</summary>
+                        <p>Yes. Half-kg, one-kg, and larger party tubs are available with 24 hours notice for most flavors.</p>
+                    </details>
+                    <details class="reveal">
+                        <summary>Do you deliver?</summary>
+                        <p>We deliver around nearby Indore areas. Delivery time depends on distance, weather, and order size.</p>
+                    </details>
+                    <details class="reveal">
+                        <summary>Do you handle nut allergies?</summary>
+                        <p>We mark toppings and can pack nut-free orders carefully, but the kitchen handles nuts, dairy, and gluten.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <a class="brand" href="#home">
+                    <span class="brand-mark" aria-hidden="true"></span>
+                    <span>CreamyCone</span>
+                </a>
+                <p>&copy; 2026 CreamyCone. Fresh ice cream in Indore.</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="#menu">Menu</a>
+                <a href="#offers">Offers</a>
+                <a href="#story">About</a>
+                <a href="#visit">Contact</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+        </div>
+    </footer>
+
+    <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <img id="modalImage" src="" alt="">
+            <div class="modal-body">
+                <button class="modal-close" id="modalClose" type="button" aria-label="Close product details">x</button>
+                <div>
+                    <span class="section-kicker" id="modalCategory">Flavor</span>
+                    <h2 id="modalTitle">Product</h2>
+                </div>
+                <p id="modalDescription"></p>
+                <div class="tags" id="modalTags"></div>
+                <strong class="price" id="modalPrice">Rs 0</strong>
+                <button class="btn btn-primary" id="modalAdd" type="button">Add To Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const menuData = [
+            {
+                id: "mango-tango",
+                name: "Mango Tango",
+                category: "fruit",
+                price: 149,
+                image: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=800&q=85",
+                description: "Alphonso mango ice cream with a creamy finish and pistachio dust.",
+                tags: ["Seasonal", "Eggless", "Best seller"]
+            },
+            {
+                id: "belgian-brownie",
+                name: "Belgian Brownie Sundae",
+                category: "chocolate",
+                price: 229,
+                image: "https://images.unsplash.com/photo-1488900128323-21503983a07e?auto=format&fit=crop&w=800&q=85",
+                description: "Belgian chocolate scoop, brownie chunks, fudge sauce, and roasted almonds.",
+                tags: ["Chocolate", "Nuts", "Sundae"]
+            },
+            {
+                id: "strawberry-fields",
+                name: "Strawberry Fields",
+                category: "fruit",
+                price: 139,
+                image: "https://images.unsplash.com/photo-1556682851-c4580670113a?auto=format&fit=crop&w=800&q=85",
+                description: "Fresh strawberry cream with berry ripple and crisp wafer crumble.",
+                tags: ["Fruit", "Eggless", "Fresh"]
+            },
+            {
+                id: "classic-waffle",
+                name: "Classic Waffle Cone",
+                category: "classic",
+                price: 179,
+                image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=85",
+                description: "Two scoops in a baked waffle cone with your choice of sauce.",
+                tags: ["Classic", "Cone", "Custom"]
+            },
+            {
+                id: "cookie-cream",
+                name: "Cookie Cream Shake",
+                category: "classic",
+                price: 189,
+                image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=85",
+                description: "Thick shake blended with cookie crumble, vanilla cream, and whipped topping.",
+                tags: ["Shake", "Cookie", "Cold"]
+            },
+            {
+                id: "dark-choco",
+                name: "Dark Chocolate Truffle",
+                category: "chocolate",
+                price: 169,
+                image: "https://images.unsplash.com/photo-1629385701021-fcd568a743e8?auto=format&fit=crop&w=800&q=85",
+                description: "Dark cocoa ice cream with truffle bits and a smooth ganache swirl.",
+                tags: ["Rich", "Chocolate", "Best seller"]
+            },
+            {
+                id: "tender-coconut",
+                name: "Tender Coconut Sorbet",
+                category: "fruit",
+                price: 129,
+                image: "https://images.unsplash.com/photo-1549395156-e0c1fe6fc7a5?auto=format&fit=crop&w=800&q=85",
+                description: "Light coconut sorbet with tender coconut pieces and a clean finish.",
+                tags: ["Dairy-free", "Light", "Fruit"]
+            },
+            {
+                id: "kulfi-falooda",
+                name: "Kulfi Falooda Cup",
+                category: "classic",
+                price: 199,
+                image: "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=800&q=85",
+                description: "Creamy kulfi, falooda, rose syrup, basil seeds, and crunchy nuts.",
+                tags: ["Indian", "Nuts", "Cup"]
+            }
+        ];
+
+        const filters = [
+            { label: "All", value: "all" },
+            { label: "Fruit", value: "fruit" },
+            { label: "Chocolate", value: "chocolate" },
+            { label: "Classics", value: "classic" }
+        ];
+
+        let activeFilter = "all";
+        let cart = JSON.parse(localStorage.getItem("creamyConeCart") || "[]");
+        let currentModalProduct = null;
+        let reviewIndex = 0;
+
+        const header = document.querySelector(".site-header");
+        const navLinks = document.getElementById("navLinks");
+        const menuToggle = document.getElementById("menuToggle");
+        const filterBar = document.getElementById("filterBar");
+        const productGrid = document.getElementById("productGrid");
+        const cartItems = document.getElementById("cartItems");
+        const cartTotals = document.getElementById("cartTotals");
+        const cartEta = document.getElementById("cartEta");
+        const checkoutForm = document.getElementById("checkoutForm");
+        const checkoutButton = document.getElementById("checkoutButton");
+        const paymentStatus = document.getElementById("paymentStatus");
+        const orderTypeField = document.getElementById("orderType");
+        const deliveryAddressField = document.getElementById("deliveryAddress");
+        const toast = document.getElementById("toast");
+        const productModal = document.getElementById("productModal");
+        const modalImage = document.getElementById("modalImage");
+        const modalCategory = document.getElementById("modalCategory");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalDescription = document.getElementById("modalDescription");
+        const modalTags = document.getElementById("modalTags");
+        const modalPrice = document.getElementById("modalPrice");
+        const modalAdd = document.getElementById("modalAdd");
+        const reviewTrack = document.getElementById("reviewTrack");
+        const sliderDots = document.getElementById("sliderDots");
+
+        function money(amount) {
+            return "Rs " + Number(amount || 0).toLocaleString("en-IN");
+        }
+
+        function getApiBase() {
+            const localStaticPorts = new Set(["5500", "5501", "8080"]);
+            if (window.location.protocol === "file:" || localStaticPorts.has(window.location.port)) {
+                return "http://localhost:3000";
+            }
+            return "";
+        }
+
+        async function apiJson(path, options = {}) {
+            const response = await fetch(getApiBase() + path, {
+                ...options,
+                headers: {
+                    "Content-Type": "application/json",
+                    ...(options.headers || {})
+                }
+            });
+            const contentType = response.headers.get("content-type") || "";
+            if (!contentType.includes("application/json")) {
+                await response.text();
+                throw new Error("Start the CreamyCone server with npm start, then open http://localhost:3000/.");
+            }
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || data.message || "Request failed.");
+            }
+            return data;
+        }
+
+        function getSelectedOrderType() {
+            return orderTypeField ? orderTypeField.value : "Pickup";
+        }
+
+        function updatePaymentStatus(message, mode = "warning") {
+            paymentStatus.textContent = message;
+            paymentStatus.dataset.mode = mode;
+        }
+
+        function setCheckoutBusy(isBusy, label) {
+            checkoutButton.disabled = isBusy;
+            checkoutButton.textContent = label || (isBusy ? "Processing..." : "Place Order");
+        }
+
+        function saveCart() {
+            localStorage.setItem("creamyConeCart", JSON.stringify(cart));
+        }
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add("show");
+            window.clearTimeout(showToast.timer);
+            showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2600);
+        }
+
+        function renderFilters() {
+            filterBar.innerHTML = filters.map(filter => `
+                <button class="filter-btn ${filter.value === activeFilter ? "active" : ""}" type="button" data-filter="${filter.value}">
+                    ${filter.label}
+                </button>
+            `).join("");
+        }
+
+        function renderProducts() {
+            const products = activeFilter === "all"
+                ? menuData
+                : menuData.filter(product => product.category === activeFilter);
+
+            productGrid.innerHTML = products.map(product => `
+                <article class="product-card reveal visible" data-id="${product.id}">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-top">
+                            <h3>${product.name}</h3>
+                            <span class="price">${money(product.price)}</span>
+                        </div>
+                        <p>${product.description}</p>
+                        <div class="tags">
+                            ${product.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-light small-btn" type="button" data-action="view" data-id="${product.id}">View</button>
+                            <button class="btn btn-primary small-btn" type="button" data-action="add" data-id="${product.id}">Add</button>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function addToCart(productId) {
+            const product = menuData.find(item => item.id === productId);
+            const existing = cart.find(item => item.id === productId);
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: product.id, qty: 1 });
+            }
+
+            saveCart();
+            renderCart();
+            showToast(product.name + " added to your order.");
+        }
+
+        function changeQty(productId, direction) {
+            const item = cart.find(cartItem => cartItem.id === productId);
+            if (!item) return;
+
+            item.qty += direction;
+            cart = cart.filter(cartItem => cartItem.qty > 0);
+            saveCart();
+            renderCart();
+        }
+
+        function cartSummary(orderType = getSelectedOrderType()) {
+            const subtotal = cart.reduce((sum, item) => {
+                const product = menuData.find(menuItem => menuItem.id === item.id);
+                return sum + (product.price * item.qty);
+            }, 0);
+            const delivery = orderType === "Delivery" && subtotal > 0 && subtotal < 499 ? 40 : 0;
+            const tax = Math.round(subtotal * 0.05);
+            const total = subtotal + delivery + tax;
+            return { subtotal, delivery, tax, total };
+        }
+
+        function renderCart() {
+            if (!cart.length) {
+                cartItems.innerHTML = `<div class="empty-cart">Your cart is empty. Add a scoop to begin.</div>`;
+            } else {
+                cartItems.innerHTML = cart.map(item => {
+                    const product = menuData.find(menuItem => menuItem.id === item.id);
+                    return `
+                        <div class="cart-item">
+                            <div>
+                                <strong>${product.name}</strong>
+                                <span>${money(product.price)} x ${item.qty}</span>
+                            </div>
+                            <div class="qty" aria-label="Quantity controls for ${product.name}">
+                                <button type="button" data-action="decrease" data-id="${product.id}" aria-label="Decrease ${product.name}">-</button>
+                                <strong>${item.qty}</strong>
+                                <button type="button" data-action="increase" data-id="${product.id}" aria-label="Increase ${product.name}">+</button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            const orderType = getSelectedOrderType();
+            const { subtotal, delivery, tax, total } = cartSummary(orderType);
+            const deliveryLabel = orderType === "Delivery" ? (delivery ? money(delivery) : "Free") : "Not needed";
+            cartTotals.innerHTML = `
+                <div class="total-line"><span>Subtotal</span><strong>${money(subtotal)}</strong></div>
+                <div class="total-line"><span>Delivery</span><strong>${deliveryLabel}</strong></div>
+                <div class="total-line"><span>GST estimate</span><strong>${money(tax)}</strong></div>
+                <div class="total-line grand"><span>Total</span><strong>${money(total)}</strong></div>
+            `;
+            cartEta.textContent = cart.length ? getEtaText() : "Add items to see the total.";
+        }
+
+        function openProductModal(productId) {
+            const product = menuData.find(item => item.id === productId);
+            currentModalProduct = product;
+            modalImage.src = product.image;
+            modalImage.alt = product.name;
+            modalCategory.textContent = product.category;
+            modalTitle.textContent = product.name;
+            modalDescription.textContent = product.description + " Packed fresh and served at the right texture for the best taste.";
+            modalTags.innerHTML = product.tags.map(tag => `<span class="tag">${tag}</span>`).join("");
+            modalPrice.textContent = money(product.price);
+            productModal.classList.add("open");
+        }
+
+        function closeProductModal() {
+            productModal.classList.remove("open");
+            currentModalProduct = null;
+        }
+
+        function getEtaText() {
+            const now = new Date();
+            const orderType = getSelectedOrderType();
+            const minutes = orderType === "Delivery" ? 42 : orderType === "Dine-in" ? 16 : 24;
+            const eta = new Date(now.getTime() + minutes * 60 * 1000);
+            const time = eta.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            if (orderType === "Delivery") return "Delivery around " + time + ".";
+            if (orderType === "Dine-in") return "Table prep around " + time + ".";
+            return "Ready around " + time + " for pickup.";
+        }
+
+        function updateStoreStatus() {
+            const now = new Date();
+            const minutes = now.getHours() * 60 + now.getMinutes();
+            const open = 11 * 60;
+            const close = 23 * 60 + 30;
+            const isOpen = minutes >= open && minutes <= close;
+            const status = document.getElementById("storeStatus");
+            const liveClock = document.getElementById("liveClock");
+            const etaText = document.getElementById("etaText");
+
+            liveClock.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            status.textContent = isOpen ? "Open now" : "Closed now";
+            status.classList.toggle("closed", !isOpen);
+            etaText.textContent = isOpen
+                ? "Orders placed now are usually ready in 20 to 30 minutes."
+                : "Pre-orders reopen at 11:00 AM. You can still build your order.";
+        }
+
+        function syncOrderTypeFields() {
+            const isDelivery = getSelectedOrderType() === "Delivery";
+            deliveryAddressField.required = isDelivery;
+            deliveryAddressField.placeholder = isDelivery
+                ? "Flat, street, landmark, and area"
+                : "Optional notes for pickup or dine-in";
+            renderCart();
+        }
+
+        async function loadGatewayStatus() {
+            try {
+                const config = await apiJson("/api/config");
+                if (config.gatewayReady) {
+                    updatePaymentStatus("Secure Razorpay checkout is ready.", "ok");
+                } else {
+                    updatePaymentStatus("Single-port local checkout is ready. Orders save to admin on port 3000.", "ok");
+                }
+            } catch (error) {
+                updatePaymentStatus("Start the single CreamyCone server with npm start, then open http://localhost:3000/.", "warning");
+            }
+        }
+
+        function buildOrderPayload(form) {
+            return {
+                items: cart.map(item => ({ id: item.id, qty: item.qty })),
+                orderType: form.orderType.value,
+                customer: {
+                    name: form.customerName.value.trim(),
+                    phone: form.customerPhone.value.trim(),
+                    email: form.customerEmail.value.trim()
+                },
+                delivery: {
+                    area: form.deliveryArea.value,
+                    address: form.deliveryAddress.value.trim(),
+                    instructions: form.deliveryNotes.value.trim()
+                }
+            };
+        }
+
+        function openRazorpayCheckout(checkoutData, form) {
+            if (!window.Razorpay) {
+                throw new Error("Razorpay checkout could not load. Check the internet connection and try again.");
+            }
+
+            const options = {
+                key: checkoutData.razorpay.key,
+                amount: checkoutData.razorpay.amount,
+                currency: checkoutData.razorpay.currency,
+                name: checkoutData.razorpay.name,
+                description: checkoutData.razorpay.description,
+                order_id: checkoutData.razorpay.orderId,
+                prefill: checkoutData.razorpay.prefill,
+                notes: checkoutData.razorpay.notes,
+                theme: { color: "#ef5b5b" },
+                handler: async response => {
+                    setCheckoutBusy(true, "Verifying...");
+                    updatePaymentStatus("Verifying payment with the server.", "warning");
+                    try {
+                        const verified = await apiJson("/api/payments/verify", {
+                            method: "POST",
+                            body: JSON.stringify({
+                                localOrderId: checkoutData.order.id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_order_id: response.razorpay_order_id,
+                                razorpay_signature: response.razorpay_signature
+                            })
+                        });
+
+                        cart = [];
+                        saveCart();
+                        renderCart();
+                        form.reset();
+                        syncOrderTypeFields();
+                        updatePaymentStatus("Payment verified. Order " + verified.order.receipt + " is in the kitchen.", "ok");
+                        showToast("Order " + verified.order.receipt + " paid and received.");
+                    } catch (error) {
+                        updatePaymentStatus(error.message, "error");
+                        showToast("Payment verification failed. Please call the store.");
+                    } finally {
+                        setCheckoutBusy(false);
+                    }
+                },
+                modal: {
+                    ondismiss: () => {
+                        setCheckoutBusy(false);
+                        updatePaymentStatus("Payment was not completed.", "warning");
+                    }
+                }
+            };
+
+            const checkout = new Razorpay(options);
+            checkout.on("payment.failed", failure => {
+                const message = failure.error && failure.error.description
+                    ? failure.error.description
+                    : "Payment failed. Please try again.";
+                setCheckoutBusy(false);
+                updatePaymentStatus(message, "error");
+                showToast("Payment failed. Please try again.");
+            });
+            checkout.open();
+        }
+
+        function animateCounters() {
+            document.querySelectorAll("[data-count]").forEach(counter => {
+                if (counter.dataset.done) return;
+                const target = Number(counter.dataset.count);
+                const steps = 42;
+                let currentStep = 0;
+
+                counter.dataset.done = "true";
+                const timer = window.setInterval(() => {
+                    currentStep += 1;
+                    const progress = currentStep / steps;
+                    const value = target * progress;
+                    counter.textContent = target % 1 === 0 ? Math.round(value) : value.toFixed(1);
+                    if (currentStep >= steps) {
+                        counter.textContent = target % 1 === 0 ? target : target.toFixed(1);
+                        window.clearInterval(timer);
+                    }
+                }, 24);
+            });
+        }
+
+        function setupReviews() {
+            const reviews = Array.from(document.querySelectorAll(".review"));
+            sliderDots.innerHTML = reviews.map((_, index) => `
+                <button type="button" aria-label="Show review ${index + 1}" data-review="${index}" class="${index === 0 ? "active" : ""}"></button>
+            `).join("");
+
+            function showReview(index) {
+                reviewIndex = index;
+                reviewTrack.style.transform = "translateX(-" + (index * 100) + "%)";
+                sliderDots.querySelectorAll("button").forEach((button, buttonIndex) => {
+                    button.classList.toggle("active", buttonIndex === index);
+                });
+            }
+
+            sliderDots.addEventListener("click", event => {
+                const button = event.target.closest("button");
+                if (!button) return;
+                showReview(Number(button.dataset.review));
+            });
+
+            window.setInterval(() => {
+                showReview((reviewIndex + 1) % reviews.length);
+            }, 5000);
+        }
+
+        function setupReveal() {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add("visible");
+                    if (entry.target.classList.contains("stat")) {
+                        animateCounters();
+                    }
+                });
+            }, { threshold: 0.14 });
+
+            document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+        }
+
+        function setupActiveNav() {
+            const sections = Array.from(document.querySelectorAll("main section[id]"));
+            const links = Array.from(document.querySelectorAll(".nav-links a"));
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    links.forEach(link => {
+                        link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+                    });
+                });
+            }, { rootMargin: "-40% 0px -55% 0px" });
+
+            sections.forEach(section => observer.observe(section));
+        }
+
+        menuToggle.addEventListener("click", () => {
+            const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+            menuToggle.setAttribute("aria-expanded", String(!expanded));
+            navLinks.classList.toggle("open", !expanded);
+        });
+
+        navLinks.addEventListener("click", event => {
+            if (event.target.matches("a")) {
+                navLinks.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        filterBar.addEventListener("click", event => {
+            const button = event.target.closest("[data-filter]");
+            if (!button) return;
+            activeFilter = button.dataset.filter;
+            renderFilters();
+            renderProducts();
+        });
+
+        productGrid.addEventListener("click", event => {
+            const button = event.target.closest("button[data-action]");
+            if (!button) return;
+            const action = button.dataset.action;
+            const productId = button.dataset.id;
+
+            if (action === "add") addToCart(productId);
+            if (action === "view") openProductModal(productId);
+        });
+
+        cartItems.addEventListener("click", event => {
+            const button = event.target.closest("button[data-action]");
+            if (!button) return;
+            changeQty(button.dataset.id, button.dataset.action === "increase" ? 1 : -1);
+        });
+
+        modalAdd.addEventListener("click", () => {
+            if (currentModalProduct) {
+                addToCart(currentModalProduct.id);
+                closeProductModal();
+            }
+        });
+
+        document.getElementById("modalClose").addEventListener("click", closeProductModal);
+
+        productModal.addEventListener("click", event => {
+            if (event.target === productModal) closeProductModal();
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") closeProductModal();
+        });
+
+        orderTypeField.addEventListener("change", syncOrderTypeFields);
+
+        checkoutForm.addEventListener("submit", async event => {
+            event.preventDefault();
+            if (!cart.length) {
+                showToast("Please add at least one item before placing an order.");
+                return;
+            }
+            const form = event.currentTarget;
+
+            if (form.orderType.value === "Delivery" && !form.deliveryAddress.value.trim()) {
+                showToast("Please add the delivery address.");
+                form.deliveryAddress.focus();
+                return;
+            }
+
+            setCheckoutBusy(true, "Saving order...");
+            updatePaymentStatus("Saving your order to the local server.", "warning");
+
+            try {
+                const checkoutData = await apiJson("/api/orders", {
+                    method: "POST",
+                    body: JSON.stringify(buildOrderPayload(form))
+                });
+                if (checkoutData.razorpay && checkoutData.gatewayReady !== false) {
+                    updatePaymentStatus("Opening Razorpay checkout for " + money(checkoutData.order.totals.total) + ".", "warning");
+                    openRazorpayCheckout(checkoutData, form);
+                    return;
+                }
+
+                cart = [];
+                saveCart();
+                renderCart();
+                form.reset();
+                syncOrderTypeFields();
+                updatePaymentStatus("Order " + checkoutData.order.receipt + " saved. Check admin on port 3000.", "ok");
+                showToast("Order " + checkoutData.order.receipt + " saved.");
+                setCheckoutBusy(false);
+            } catch (error) {
+                setCheckoutBusy(false);
+                updatePaymentStatus(error.message, "error");
+                showToast(error.message);
+            }
+        });
+
+        document.getElementById("messageForm").addEventListener("submit", async event => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            try {
+                await apiJson("/api/inquiries", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        name: form.name.value.trim(),
+                        phone: form.phone.value.trim(),
+                        email: form.requestEmail.value.trim(),
+                        eventType: form.eventType.value,
+                        preferredDate: form.preferredDate.value,
+                        address: form.requestAddress.value.trim(),
+                        message: form.message.value.trim()
+                    })
+                });
+                showToast("Request saved. CreamyCone will call you back soon.");
+                form.reset();
+            } catch (error) {
+                showToast(error.message);
+            }
+        });
+
+        window.addEventListener("scroll", () => {
+            header.classList.toggle("is-scrolled", window.scrollY > 12);
+        });
+
+        renderFilters();
+        renderProducts();
+        syncOrderTypeFields();
+        loadGatewayStatus();
+        setupReveal();
+        setupReviews();
+        setupActiveNav();
+        updateStoreStatus();
+        window.setInterval(updateStoreStatus, 30000);
+    </script>
+</body>
+</html>

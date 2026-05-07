@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreamyCone Admin</title>
+    <style>
+        :root {
+            --ink: #22202a;
+            --muted: #6f6874;
+            --paper: #f7f2ea;
+            --white: #ffffff;
+            --coral: #ef5b5b;
+            --berry: #9b315f;
+            --teal: #1f7a8c;
+            --mint: #6fcf97;
+            --line: rgba(34, 32, 42, 0.12);
+            --shadow: 0 16px 42px rgba(34, 32, 42, 0.1);
+            --radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.5;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .admin-shell {
+            margin: 0 auto;
+            max-width: 1220px;
+            padding: 24px;
+        }
+
+        .topbar {
+            align-items: center;
+            display: flex;
+            gap: 18px;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .brand {
+            align-items: center;
+            display: inline-flex;
+            gap: 10px;
+            font-weight: 950;
+        }
+
+        .brand-mark {
+            align-items: center;
+            background: linear-gradient(135deg, var(--coral), #f7d154);
+            border: 2px solid rgba(34, 32, 42, 0.12);
+            border-radius: 50%;
+            display: inline-flex;
+            height: 38px;
+            justify-content: center;
+            position: relative;
+            width: 38px;
+        }
+
+        .brand-mark::before {
+            background: var(--white);
+            border-radius: 50%;
+            content: "";
+            height: 14px;
+            position: absolute;
+            top: 8px;
+            width: 14px;
+        }
+
+        .brand-mark::after {
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 18px solid #53372c;
+            bottom: 3px;
+            content: "";
+            position: absolute;
+        }
+
+        .top-actions {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            align-items: center;
+            border: 0;
+            border-radius: 999px;
+            display: inline-flex;
+            font-weight: 850;
+            justify-content: center;
+            min-height: 40px;
+            padding: 9px 14px;
+        }
+
+        .btn-primary {
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        .btn-light {
+            background: var(--white);
+            border: 1px solid var(--line);
+            color: var(--ink);
+        }
+
+        .hero {
+            align-items: end;
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            letter-spacing: 0;
+            line-height: 1;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 620px;
+            margin-top: 8px;
+        }
+
+        .status-pill {
+            background: rgba(31, 122, 140, 0.1);
+            border: 1px solid rgba(31, 122, 140, 0.24);
+            border-radius: 999px;
+            color: var(--teal);
+            display: inline-flex;
+            font-size: 0.82rem;
+            font-weight: 900;
+            padding: 7px 10px;
+            white-space: nowrap;
+        }
+
+        .metrics {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-bottom: 18px;
+        }
+
+        .metric {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: 0 10px 28px rgba(34, 32, 42, 0.05);
+            padding: 16px;
+        }
+
+        .metric span {
+            color: var(--muted);
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 1.8rem;
+            line-height: 1.1;
+            margin-top: 4px;
+        }
+
+        .tabs {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            display: inline-flex;
+            gap: 4px;
+            margin-bottom: 16px;
+            padding: 4px;
+        }
+
+        .tab {
+            background: transparent;
+            border: 0;
+            border-radius: 999px;
+            color: var(--muted);
+            font-weight: 850;
+            min-height: 36px;
+            padding: 7px 13px;
+        }
+
+        .tab.active {
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        .grid {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .order-card,
+        .inquiry-card,
+        .empty-state,
+        .lock-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(34, 32, 42, 0.05);
+            padding: 16px;
+        }
+
+        .order-top,
+        .card-top {
+            align-items: start;
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .order-top h2,
+        .card-top h2 {
+            font-size: 1.05rem;
+            line-height: 1.2;
+        }
+
+        .meta-grid {
+            display: grid;
+            gap: 10px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin: 12px 0;
+        }
+
+        .meta {
+            border-top: 1px solid var(--line);
+            padding-top: 9px;
+        }
+
+        .meta span,
+        .items span {
+            color: var(--muted);
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .meta strong,
+        .items strong {
+            display: block;
+            margin-top: 2px;
+            overflow-wrap: anywhere;
+        }
+
+        .items {
+            border-top: 1px solid var(--line);
+            margin-top: 12px;
+            padding-top: 12px;
+        }
+
+        .items ul {
+            display: grid;
+            gap: 6px;
+            list-style: none;
+            margin-top: 6px;
+        }
+
+        .items li {
+            align-items: center;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .total-row {
+            align-items: center;
+            border-top: 1px solid var(--line);
+            display: flex;
+            font-size: 1.05rem;
+            font-weight: 950;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding-top: 12px;
+        }
+
+        .controls {
+            align-items: center;
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .controls select {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            min-height: 40px;
+            padding: 8px 10px;
+            width: 100%;
+        }
+
+        .badge {
+            border-radius: 999px;
+            display: inline-flex;
+            font-size: 0.74rem;
+            font-weight: 950;
+            padding: 6px 9px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .badge.paid,
+        .badge.verified {
+            background: rgba(111, 207, 151, 0.16);
+            color: #147447;
+        }
+
+        .badge.pending,
+        .badge.awaiting_payment,
+        .badge.creating_payment {
+            background: rgba(247, 209, 84, 0.26);
+            color: #876200;
+        }
+
+        .badge.failed,
+        .badge.gateway_error,
+        .badge.signature_mismatch {
+            background: rgba(239, 91, 91, 0.13);
+            color: #b1263a;
+        }
+
+        .badge.neutral {
+            background: rgba(34, 32, 42, 0.08);
+            color: var(--muted);
+        }
+
+        .message {
+            color: var(--muted);
+            margin-top: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .lock-screen {
+            align-items: center;
+            display: grid;
+            min-height: 100svh;
+            padding: 22px;
+        }
+
+        .lock-card {
+            margin: 0 auto;
+            max-width: 420px;
+            width: 100%;
+        }
+
+        .lock-card h1 {
+            font-size: 2rem;
+            line-height: 1;
+            margin: 14px 0 8px;
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+            margin-top: 14px;
+        }
+
+        .field label {
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .field input {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            min-height: 44px;
+            padding: 10px 12px;
+            width: 100%;
+        }
+
+        .lock-error {
+            color: #b1263a;
+            min-height: 22px;
+            margin-top: 8px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 860px) {
+            .admin-shell {
+                padding: 18px;
+            }
+
+            .topbar,
+            .hero {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .metrics,
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .meta-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="lock-screen" id="lockScreen">
+        <form class="lock-card" id="pinForm">
+            <a class="brand" href="/">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span>CreamyCone</span>
+            </a>
+            <h1>Admin Access</h1>
+            <p class="message">Enter the admin PIN to view orders, delivery details, payments, and inquiries. Default local PIN: 1234.</p>
+            <div class="field">
+                <label for="adminPin">Admin PIN</label>
+                <input id="adminPin" name="adminPin" type="password" autocomplete="current-password" required>
+            </div>
+            <p class="lock-error" id="lockError"></p>
+            <button class="btn btn-primary" type="submit">Open Dashboard</button>
+        </form>
+    </section>
+
+    <main class="admin-shell hidden" id="dashboard">
+        <header class="topbar">
+            <a class="brand" href="/">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span>CreamyCone Admin</span>
+            </a>
+            <div class="top-actions">
+                <span class="status-pill" id="lastUpdated">Not loaded</span>
+                <button class="btn btn-light" id="refreshButton" type="button">Refresh</button>
+                <button class="btn btn-primary" id="lockButton" type="button">Lock</button>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div>
+                <h1>Orders</h1>
+                <p>Live view of paid orders, payment attempts, delivery addresses, customer notes, and catering requests.</p>
+            </div>
+            <span class="status-pill" id="gatewayStatus">Checking gateway</span>
+        </section>
+
+        <section class="metrics" aria-label="Order metrics">
+            <div class="metric">
+                <span>Total Sales</span>
+                <strong id="metricSales">Rs 0</strong>
+            </div>
+            <div class="metric">
+                <span>Paid Orders</span>
+                <strong id="metricPaid">0</strong>
+            </div>
+            <div class="metric">
+                <span>Delivery Orders</span>
+                <strong id="metricDelivery">0</strong>
+            </div>
+            <div class="metric">
+                <span>Open Inquiries</span>
+                <strong id="metricInquiries">0</strong>
+            </div>
+        </section>
+
+        <div class="tabs" role="tablist" aria-label="Admin views">
+            <button class="tab active" type="button" data-tab="ordersPanel">Orders</button>
+            <button class="tab" type="button" data-tab="inquiriesPanel">Inquiries</button>
+        </div>
+
+        <section class="panel active" id="ordersPanel">
+            <div class="grid" id="ordersView"></div>
+        </section>
+
+        <section class="panel" id="inquiriesPanel">
+            <div class="grid" id="inquiriesView"></div>
+        </section>
+    </main>
+
+    <script>
+        const pinForm = document.getElementById("pinForm");
+        const adminPin = document.getElementById("adminPin");
+        const lockError = document.getElementById("lockError");
+        const lockScreen = document.getElementById("lockScreen");
+        const dashboard = document.getElementById("dashboard");
+        const refreshButton = document.getElementById("refreshButton");
+        const lockButton = document.getElementById("lockButton");
+        const ordersView = document.getElementById("ordersView");
+        const inquiriesView = document.getElementById("inquiriesView");
+        const lastUpdated = document.getElementById("lastUpdated");
+        const gatewayStatus = document.getElementById("gatewayStatus");
+
+        let pin = localStorage.getItem("creamyConeAdminPin") || "";
+        let orders = [];
+        let inquiries = [];
+
+        function money(amount) {
+            return "Rs " + Number(amount || 0).toLocaleString("en-IN");
+        }
+
+        function escapeHtml(value) {
+            return String(value || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function formatDate(value) {
+            if (!value) return "-";
+            return new Date(value).toLocaleString([], {
+                day: "2-digit",
+                month: "short",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+        }
+
+        function badgeClass(value) {
+            const text = String(value || "neutral").toLowerCase();
+            if (text === "paid" || text === "verified") return "paid";
+            if (text.includes("failed") || text.includes("error") || text.includes("mismatch")) return "failed";
+            if (text.includes("awaiting") || text.includes("creating") || text.includes("pending")) return "pending";
+            return "neutral";
+        }
+
+        function getApiBase() {
+            const localStaticPorts = new Set(["5500", "5501", "8080"]);
+            if (window.location.protocol === "file:" || localStaticPorts.has(window.location.port)) {
+                return "http://localhost:3000";
+            }
+            return "";
+        }
+
+        async function parseJsonResponse(response) {
+            const contentType = response.headers.get("content-type") || "";
+            if (!contentType.includes("application/json")) {
+                await response.text();
+                throw new Error("Start the single CreamyCone server with npm start, then open http://localhost:3000/admin.html.");
+            }
+
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || data.message || "Request failed.");
+            }
+            return data;
+        }
+
+        async function api(path, options = {}) {
+            const response = await fetch(getApiBase() + path, {
+                ...options,
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Admin-Pin": pin,
+                    ...(options.headers || {})
+                }
+            });
+            return parseJsonResponse(response);
+        }
+
+        function showDashboard() {
+            lockScreen.classList.add("hidden");
+            dashboard.classList.remove("hidden");
+        }
+
+        function showLock(message = "") {
+            dashboard.classList.add("hidden");
+            lockScreen.classList.remove("hidden");
+            lockError.textContent = message;
+            adminPin.focus();
+        }
+
+        function renderMetrics() {
+            const paidOrders = orders.filter(order => order.paymentStatus === "verified");
+            const totalSales = paidOrders.reduce((sum, order) => sum + Number(order.totals && order.totals.total || 0), 0);
+            const deliveryOrders = orders.filter(order => order.orderType === "Delivery").length;
+            const openInquiries = inquiries.filter(inquiry => !["closed"].includes(inquiry.status)).length;
+
+            document.getElementById("metricSales").textContent = money(totalSales);
+            document.getElementById("metricPaid").textContent = paidOrders.length;
+            document.getElementById("metricDelivery").textContent = deliveryOrders;
+            document.getElementById("metricInquiries").textContent = openInquiries;
+        }
+
+        function renderOrders() {
+            if (!orders.length) {
+                ordersView.innerHTML = `<div class="empty-state">No orders yet.</div>`;
+                return;
+            }
+
+            ordersView.innerHTML = orders.map(order => {
+                const customer = order.customer || {};
+                const delivery = order.delivery || {};
+                const totals = order.totals || {};
+                const items = Array.isArray(order.items) ? order.items : [];
+                const itemRows = items.map(item => `
+                    <li>
+                        <strong>${escapeHtml(item.name)} x ${escapeHtml(item.qty)}</strong>
+                        <span>${money(item.lineTotal)}</span>
+                    </li>
+                `).join("");
+
+                return `
+                    <article class="order-card">
+                        <div class="order-top">
+                            <div>
+                                <h2>${escapeHtml(order.receipt)}</h2>
+                                <p class="message">${formatDate(order.createdAt)} - ${escapeHtml(order.orderType)}</p>
+                            </div>
+                            <span class="badge ${badgeClass(order.paymentStatus)}">${escapeHtml(order.paymentStatus)}</span>
+                        </div>
+
+                        <div class="meta-grid">
+                            <div class="meta">
+                                <span>Customer</span>
+                                <strong>${escapeHtml(customer.name)}</strong>
+                                <p class="message">${escapeHtml(customer.phone)} ${customer.email ? "- " + escapeHtml(customer.email) : ""}</p>
+                            </div>
+                            <div class="meta">
+                                <span>Payment</span>
+                                <strong>${escapeHtml(order.paymentId || order.gatewayOrderId || "-")}</strong>
+                                <p class="message">${escapeHtml(order.status)}</p>
+                            </div>
+                            <div class="meta">
+                                <span>Delivery</span>
+                                <strong>${escapeHtml(delivery.area || order.orderType)}</strong>
+                                <p class="message">${escapeHtml(delivery.address || "No address needed")}</p>
+                            </div>
+                            <div class="meta">
+                                <span>Notes</span>
+                                <strong>${escapeHtml(delivery.instructions || "-")}</strong>
+                            </div>
+                        </div>
+
+                        <div class="items">
+                            <span>Items</span>
+                            <ul>${itemRows}</ul>
+                        </div>
+
+                        <div class="total-row">
+                            <span>Total</span>
+                            <strong>${money(totals.total)}</strong>
+                        </div>
+
+                        <div class="controls">
+                            <select data-order-status="${escapeHtml(order.id)}" aria-label="Update order status">
+                                ${["new", "preparing", "ready", "out_for_delivery", "completed", "cancelled"].map(status => `
+                                    <option value="${status}" ${order.fulfillmentStatus === status ? "selected" : ""}>${status.replace(/_/g, " ")}</option>
+                                `).join("")}
+                            </select>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function renderInquiries() {
+            if (!inquiries.length) {
+                inquiriesView.innerHTML = `<div class="empty-state">No inquiries yet.</div>`;
+                return;
+            }
+
+            inquiriesView.innerHTML = inquiries.map(inquiry => `
+                <article class="inquiry-card">
+                    <div class="card-top">
+                        <div>
+                            <h2>${escapeHtml(inquiry.name)}</h2>
+                            <p class="message">${formatDate(inquiry.createdAt)} - ${escapeHtml(inquiry.eventType || "Request")}</p>
+                        </div>
+                        <span class="badge ${badgeClass(inquiry.status)}">${escapeHtml(inquiry.status)}</span>
+                    </div>
+                    <div class="meta-grid">
+                        <div class="meta">
+                            <span>Contact</span>
+                            <strong>${escapeHtml(inquiry.phone)}</strong>
+                            <p class="message">${escapeHtml(inquiry.email || "")}</p>
+                        </div>
+                        <div class="meta">
+                            <span>Preferred Date</span>
+                            <strong>${escapeHtml(inquiry.preferredDate || "-")}</strong>
+                        </div>
+                        <div class="meta">
+                            <span>Address</span>
+                            <strong>${escapeHtml(inquiry.address || "-")}</strong>
+                        </div>
+                        <div class="meta">
+                            <span>Message</span>
+                            <strong>${escapeHtml(inquiry.message)}</strong>
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <select data-inquiry-status="${escapeHtml(inquiry.id)}" aria-label="Update inquiry status">
+                            ${["new", "contacted", "quoted", "closed"].map(status => `
+                                <option value="${status}" ${inquiry.status === status ? "selected" : ""}>${status}</option>
+                            `).join("")}
+                        </select>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function renderAll() {
+            renderMetrics();
+            renderOrders();
+            renderInquiries();
+            lastUpdated.textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+
+        async function loadDashboard() {
+            const healthResponse = await fetch(getApiBase() + "/api/health");
+            const health = await parseJsonResponse(healthResponse);
+            gatewayStatus.textContent = health.ok ? `Server ready on port ${health.port}` : "Server unavailable";
+            const [ordersData, inquiriesData] = await Promise.all([
+                api("/api/admin/orders"),
+                api("/api/admin/inquiries")
+            ]);
+            orders = ordersData.orders || [];
+            inquiries = inquiriesData.inquiries || [];
+            renderAll();
+        }
+
+        pinForm.addEventListener("submit", async event => {
+            event.preventDefault();
+            pin = adminPin.value.trim();
+            localStorage.setItem("creamyConeAdminPin", pin);
+
+            try {
+                await loadDashboard();
+                showDashboard();
+            } catch (error) {
+                localStorage.removeItem("creamyConeAdminPin");
+                showLock(error.message);
+            }
+        });
+
+        refreshButton.addEventListener("click", async () => {
+            refreshButton.disabled = true;
+            try {
+                await loadDashboard();
+            } finally {
+                refreshButton.disabled = false;
+            }
+        });
+
+        lockButton.addEventListener("click", () => {
+            localStorage.removeItem("creamyConeAdminPin");
+            pin = "";
+            adminPin.value = "";
+            showLock();
+        });
+
+        document.querySelector(".tabs").addEventListener("click", event => {
+            const tab = event.target.closest("[data-tab]");
+            if (!tab) return;
+
+            document.querySelectorAll(".tab").forEach(button => button.classList.toggle("active", button === tab));
+            document.querySelectorAll(".panel").forEach(panel => panel.classList.toggle("active", panel.id === tab.dataset.tab));
+        });
+
+        ordersView.addEventListener("change", async event => {
+            const select = event.target.closest("[data-order-status]");
+            if (!select) return;
+            await api(`/api/admin/orders/${select.dataset.orderStatus}`, {
+                method: "PATCH",
+                body: JSON.stringify({ fulfillmentStatus: select.value })
+            });
+            await loadDashboard();
+        });
+
+        inquiriesView.addEventListener("change", async event => {
+            const select = event.target.closest("[data-inquiry-status]");
+            if (!select) return;
+            await api(`/api/admin/inquiries/${select.dataset.inquiryStatus}`, {
+                method: "PATCH",
+                body: JSON.stringify({ status: select.value })
+            });
+            await loadDashboard();
+        });
+
+        if (pin) {
+            loadDashboard()
+                .then(showDashboard)
+                .catch(() => showLock());
+        } else {
+            showLock();
+        }
+    </script>
+</body>
+</html>
