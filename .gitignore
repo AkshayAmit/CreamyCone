@@ -1,10 +1,8 @@
 node_modules/
-npm-debug.log*
+dist/
 .env
-.env.*
-!.env.example
-.env.local
-.env.*.local
-server-test.*.log
 data/*.json
-!data/.gitkeep
+*.out.log
+*.err.log
+*.log
+npm-debug.log*

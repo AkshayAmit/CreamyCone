@@ -5,6 +5,10 @@ const { MongoClient } = require("mongodb");
 
 dotenv.config();
 
+const dbAdapter = String(process.env.DB_ADAPTER || (process.env.MONGO_URI ? "mongo" : "json"))
+    .trim()
+    .toLowerCase();
+
 async function resetMongo() {
     if (!process.env.MONGO_URI) {
         throw new Error("MONGO_URI is required when DB_ADAPTER=mongo.");
@@ -30,11 +34,14 @@ function resetJson() {
     console.log(`JSON data store reset at ${dataFile}`);
 }
 
-if (process.env.DB_ADAPTER === "mongo") {
+if (dbAdapter === "mongo" || dbAdapter === "mongodb") {
     resetMongo().catch(error => {
         console.error(error);
         process.exit(1);
     });
-} else {
+} else if (dbAdapter === "json") {
     resetJson();
+} else {
+    console.error(`Unsupported DB_ADAPTER "${dbAdapter}". Use DB_ADAPTER=mongo or DB_ADAPTER=json.`);
+    process.exit(1);
 }

@@ -2466,7 +2466,7 @@
                 if (config.gatewayReady) {
                     updatePaymentStatus("Secure Razorpay checkout is ready.", "ok");
                 } else {
-                    updatePaymentStatus("Single-port local checkout is ready. Orders save to admin on port 3000.", "ok");
+                    updatePaymentStatus("Checkout is ready. Orders save to the admin dashboard.", "ok");
                 }
             } catch (error) {
                 updatePaymentStatus("Start the single CreamyCone server with npm start, then open http://localhost:3000/.", "warning");
@@ -2700,7 +2700,7 @@
             }
 
             setCheckoutBusy(true, "Saving order...");
-            updatePaymentStatus("Saving your order to the local server.", "warning");
+            updatePaymentStatus("Saving your order securely.", "warning");
 
             try {
                 const checkoutData = await apiJson("/api/orders", {
@@ -2718,7 +2718,7 @@
                 renderCart();
                 form.reset();
                 syncOrderTypeFields();
-                updatePaymentStatus("Order " + checkoutData.order.receipt + " saved. Check admin on port 3000.", "ok");
+                updatePaymentStatus("Order " + checkoutData.order.receipt + " saved. Check the admin dashboard.", "ok");
                 showToast("Order " + checkoutData.order.receipt + " saved.");
                 setCheckoutBusy(false);
             } catch (error) {
